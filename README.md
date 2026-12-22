@@ -1,33 +1,23 @@
 # 🐸 小奶娃 · Xiao Nai Wa
 
-小奶娃有两双眼睛。浅绿青蛙帽上的那双总是笑眯眯的，帽檐下带绿眼圈的那双，偶尔会困得闭起来。
+**[下载 Codex 原版安装包（ZIP）](https://github.com/Wait4Rain/xiao-nai-wa/raw/refs/heads/main/xiao-nai-wa-codex.zip)**　·　[下载 ChatGPT 网页版宠物图](https://github.com/Wait4Rain/xiao-nai-wa/raw/refs/heads/main/web-pet.png)　·　[看完整动画](all.gif)
 
-它是为 ChatGPT 桌面版准备的动画宠物。等你回应时，它把小手拢在奶白色的圆肚皮前，歪过头看你。轮到它干活时，两只手就忙了起来。别看腿短，跑起来还有一瞬间，两只脚都会离地。
+小奶娃是一只戴着浅绿青蛙帽的桌面宠物。它跑起来时两脚腾空，等你回应时又把小手拢在圆肚皮前，歪着脑袋看你。仔细看，帽子上的那双眼睛比它自己还精神。
 
-| 招招手 | 蹦一下 | 四处看看 |
+| 打个招呼 | 原地蹦一下 | 看看你在哪儿 |
 | :---: | :---: | :---: |
-| ![小奶娃抬手打招呼](wave.gif) | ![小奶娃蹲下、起跳、落地](jump-loop.gif) | ![小奶娃依次看向十六个方向](look-loop.gif) |
+| ![挥手](wave.gif) | ![起跳和落地](jump-loop.gif) | ![新版的十六方向转头动画](look-loop.gif) |
 
-[看完整动画](all.gif) · [查看逐帧图解](frames.png) · [下载宠物原图](spritesheet.png)
+## 安装到支持本地宠物的 Codex
 
-## 把小奶娃带到桌面
+1. 下载上方的**原版安装包**并解压。找到里面同时装有 `pet.json` 和 `spritesheet.png` 的 `xiao-nai-wa` 文件夹。
+2. 在 Mac 的 Finder 按 **⌘ ⇧ G**，输入 `~/.codex/`。把整个 `xiao-nai-wa` 文件夹放进 `pets` 目录。没有 `pets` 就新建一个。如果设置过 `CODEX_HOME`，请使用该目录下的 `pets`。
+3. 在桌面端打开「设置 → 宠物」，刷新后选择「小奶娃」。输入 `/pet` 可以切换显示。
 
-1. 打开 [spritesheet.png](spritesheet.png)，点击 **Download raw file** 保存原图。请保留透明背景和原始尺寸。
-2. 在支持自定义宠物的 ChatGPT 桌面版中打开「创建宠物」，附上这张 PNG，发送下面的文字。
+如果列表里找不到它，先检查路径是否为 `~/.codex/pets/xiao-nai-wa/pet.json`。如果客户端不读取本地宠物包，请使用下方的成品图。
 
-   > 请直接使用附件中的 v2 宠物精灵图，校验通过后创建并启用名为「小奶娃」的新宠物。保留原始画面和动画，不重新绘制，不覆盖已有宠物。
+## 在 ChatGPT 中使用
 
-3. 在宠物列表中确认「小奶娃」已选中。具体入口见 [ChatGPT 宠物指南](https://learn.chatgpt.com/docs/pets#create-a-custom-pet)。
+在支持宠物上传的网页版，打开「设置 → 个性化 → 宠物 → 选择宠物 → 上传宠物」，选择 [网页版 PNG](web-pet.png) 的原始文件即可。详见 [官方宠物指南](https://learn.chatgpt.com/docs/pets#upload-a-custom-pet)。
 
-## 动作图怎么读
-
-原图是通过 [v2 格式校验](validation.json) 的透明 PNG，尺寸为 1536 × 2288 像素。每格 192 × 208 像素，共 8 列、11 行。从左到右读取每行动作，跳过透明空格。
-
-| 行号（从 1 开始） | 动作 | 帧数 |
-| --- | --- | --- |
-| 1 | 待机、眨眼 | 6 帧循环，第 7 格为静止姿势 |
-| 2–3 | 向右跑、向左跑 | 各 8 帧 |
-| 4–5 | 挥手、跳跃 | 4 帧、5 帧 |
-| 6 | 失落地低头 | 8 帧 |
-| 7–9 | 等待回应、专心工作、检查结果 | 各 6 帧 |
-| 10–11 | 从正上方开始，顺时针环视一周 | 每行 8 帧，每步 22.5° |
+**版本区别**　原版 ZIP 和网页版 PNG 包含 9 组动作。支持 v2 的客户端可使用 [新版完整 PNG](spritesheet.png)，额外包含 16 个转头方向。两版动作都已制作完成，无需重新生成。
